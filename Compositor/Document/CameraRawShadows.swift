@@ -55,7 +55,11 @@ nonisolated enum CameraRawShadows {
         let (low, lower) = points[index], (high, upper) = points[index + 1]
         let t = Float((value - low) / (high - low))
         let count = tables.coefficients[set][0].count
-        return (0..<count).map { i in (lower?[i] ?? 0) * (1 - t) + (upper?[i] ?? 0) * t }
+        return (0..<count).map { i in
+            let a = lower?[i] ?? 0
+            let b = upper?[i] ?? 0
+            return a * (1 - t) + b * t
+        }
     }
 
     /// Runs Shadows at `amount` over premultiplied RGBA, 8 bits a channel or 16 (`pixels` its first byte).

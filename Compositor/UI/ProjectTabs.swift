@@ -398,15 +398,15 @@ private struct ProjectTabButton: View {
                         .frame(width: 16, height: 28)
                         .padding(.trailing, 5)
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).help("Close \(tab.title)").disabled(!workspace.canSwitch)
-                    .accessibilityLabel("Close \(tab.title)")
+                }.buttonStyle(.plain).help(L("Close %@", tab.title)).disabled(!workspace.canSwitch)
+                    .accessibilityLabel(L("Close %@", tab.title))
             }
         }
         .frame(height: 28)
         .foregroundStyle(active ? Color.primary : inactiveText)
         .background(tabFill, in: Capsule())
         .overlay(Capsule().strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2))
-        .help(targeted ? "Add to \(tab.title)" : tab.title)
+        .help(targeted ? L("Add to %@", tab.title) : tab.title)
         .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
             ProjectTabDropDelegate(workspace: workspace, destination: tab.id, targeted: $targeted))
     }
@@ -418,7 +418,7 @@ struct NewProjectDropTarget: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2))
-            .help(targeted ? "Open in a new project tab" : "New canvas (⌘N) · Drop images here for new tabs")
+            .help(targeted ? L("Open in a new project tab") : L("New canvas (⌘N) · Drop images here for new tabs"))
             .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
                 ProjectTabDropDelegate(workspace: workspace, destination: nil, targeted: $targeted))
     }

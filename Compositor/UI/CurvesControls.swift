@@ -21,7 +21,7 @@ struct CurvesControls: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Picker("Channel", selection: $settings.channel) {
-                ForEach(LevelsChannel.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                ForEach(LevelsChannel.allCases, id: \.self) { Text(L($0.rawValue)).tag($0) }
             }.onChange(of: settings.channel) { _, _ in selected = nil; dragging = nil }
             Canvas { context, size in
                 func position(_ p: CurvePoint) -> CGPoint { CGPoint(x: p.x/255*size.width, y: (1-p.y/255)*size.height) }
@@ -103,7 +103,7 @@ struct CurvesControls: View {
                 }.disabled(selected == nil || selected == 0 || selected == points.count-1)
             }
             // On RGB, where the color channels show too, it resets them all; on a color channel, just that one.
-            Button(settings.channel == .rgb ? "Reset all" : "Reset curve") {
+            Button(settings.channel == .rgb ? L("Reset all") : L("Reset curve")) {
                 let straight = [CurvePoint(x: 0, y: 0), CurvePoint(x: 255, y: 255)]
                 if settings.channel == .rgb {
                     for channel in settings.channels.indices { settings.channels[channel] = straight }

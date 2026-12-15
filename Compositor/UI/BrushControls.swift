@@ -4,19 +4,19 @@ struct BrushControls: View {
     @Bindable var session: EditorSession
     var body: some View {
         HStack(spacing: 12) {
-            Text(session.tool == .spotHealing ? "Spot Healing" : session.tool == .cloneStamp ? "Clone Stamp" : session.tool == .blur ? "Smear" : session.brushMode == .erase ? "Eraser" : "Brush").font(ToolHeaderStyle.titleFont)
+            Text(session.tool == .spotHealing ? L("Spot Healing") : session.tool == .cloneStamp ? L("Clone Stamp") : session.tool == .blur ? L("Smear") : session.brushMode == .erase ? L("Eraser") : L("Brush")).font(ToolHeaderStyle.titleFont)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     if session.tool == .brush {
                         CompositorSegmentedPicker("Mode", selection: $session.brushMode,
                                                  options: BrushToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .help("Paint with the foreground color (B), or erase pixels away (E)")
                         // After Paint and Erase, which Tab switches: the tip serves both.
                         Picker("Brush", selection: $session.brushKind) {
                             ForEach(BrushKind.allCases, id: \.self) { kind in
-                                Label(kind.rawValue, systemImage: kind.symbol).tag(kind)
+                                Label(L(kind.rawValue), systemImage: kind.symbol).tag(kind)
                             }
                         }
                         .labelsHidden().pickerStyle(.menu).fixedSize()
@@ -25,14 +25,14 @@ struct BrushControls: View {
                     if session.tool == .blur {
                         CompositorSegmentedPicker("Mode", selection: $session.blurMode,
                                                  options: BlurToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .help("Liquify pushes pixels · Blur softens · Smudge drags color along")
                     }
                     if session.tool == .spotHealing {
                         CompositorSegmentedPicker("Type", selection: $session.spotHealingMode,
                                                  options: SpotHealingMode.allCases) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .accessibilityIdentifier("spotHealingType")
                     }
@@ -81,7 +81,7 @@ struct BrushControls: View {
                         }
                         .disabled(session.tool == .brush && !session.brushSettings.antialiased)
                     }
-                    Text(session.tool == .blur ? "Strength" : "Opacity")
+                    Text(session.tool == .blur ? L("Strength") : L("Opacity"))
                         .scrubbable(sensitivity: 0.01, value: $session.brushSettings.opacity, range: 0.01...1)
                     AppSlider(value: $session.brushSettings.opacity, in: 0.01...1).frame(width: 100)
                     TextField("Opacity", value: Binding<Double>(get: { Double(session.brushSettings.opacity * 100) },

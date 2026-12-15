@@ -5,7 +5,7 @@ struct LassoControls: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text(session.tool == .marquee ? "Marquee" : session.tool == .wand ? "Magic" : "Lasso").font(ToolHeaderStyle.titleFont)
+            Text(session.tool == .marquee ? L("Marquee") : session.tool == .wand ? L("Magic") : L("Lasso")).font(ToolHeaderStyle.titleFont)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     if session.tool == .marquee {
@@ -14,7 +14,7 @@ struct LassoControls: View {
                             session.marqueeKind = kind
                         }),
                                                  options: LassoKind.marqueeChoices) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .help("Press M to switch between Rectangle and Ellipse")
                     }
@@ -24,7 +24,7 @@ struct LassoControls: View {
                             session.wandMode = mode
                         }),
                                                  options: WandMode.allCases) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .help("Press Tab to switch between Wand and Object")
                     }
@@ -34,7 +34,7 @@ struct LassoControls: View {
                             session.lassoKind = kind
                         }),
                                                  options: LassoKind.lassoChoices) {
-                            Text($0.rawValue)
+                            Text(L($0.rawValue))
                         }.fixedSize()
                         .help("Press L to switch between Freehand and Polygonal")
                     }
@@ -42,7 +42,7 @@ struct LassoControls: View {
                     CompositorSegmentedPicker("Mode", selection: Binding(get: { session.displayedSelectionMode },
                                                       set: { session.selectionModeChoice = $0 }),
                                              options: SelectionMode.allCases) {
-                        Text($0.rawValue)
+                        Text(L($0.rawValue))
                     }.fixedSize()
                                                       .help("Hold Shift to add or Option to subtract for one outline")
                     if session.tool == .wand, session.wandMode == .wand { wandControls }
@@ -50,7 +50,7 @@ struct LassoControls: View {
                     // Rectangles snap to whole pixels, so smoothing doesn't apply (as in Photoshop); ellipses curve.
                     if session.tool == .lasso || session.tool == .wand || (session.tool == .marquee && session.marqueeKind == .ellipse) {
                         Toggle("Anti-alias", isOn: $session.selectionAntialiased)
-                            .help(session.tool == .wand && session.wandMode == .object ? "Smooth the detected object outline; turn off for the raw pixel mask" : "Smooth selection edges; turn off for hard pixel edges")
+                            .help(session.tool == .wand && session.wandMode == .object ? L("Smooth the detected object outline; turn off for the raw pixel mask") : L("Smooth selection edges; turn off for hard pixel edges"))
                     }
                     Divider().frame(height: 18)
                     modifyControls
@@ -81,7 +81,7 @@ struct LassoControls: View {
             }
             .help("How far each color channel (0–255) can differ from the clicked color and still be selected")
             Picker("Sample Size", selection: $session.wandSettings.sampleSize) {
-                ForEach(WandSampleSize.allCases, id: \.self) { Text($0.title).tag($0) }
+                ForEach(WandSampleSize.allCases, id: \.self) { Text(L($0.title)).tag($0) }
             }
             .labelsHidden().fixedSize()
             .help("Match the clicked pixel, or the average of the pixels around it")
@@ -135,8 +135,8 @@ struct LassoControls: View {
                     } label: {
                         SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                     }
-                    .accessibilityLabel(operation.rawValue)
-                    .help("\(operation.rawValue) the selection by this many pixels")
+                    .accessibilityLabel(L(operation.rawValue))
+                    .help(L("%@ the selection by this many pixels", L(operation.rawValue)))
                 }
             }
         }
