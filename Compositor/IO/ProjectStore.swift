@@ -145,11 +145,11 @@ nonisolated enum ProjectError: LocalizedError {
     case invalid, version(Int), missingImage, tooLarge, encode
     var errorDescription: String? {
         switch self {
-        case .invalid: "This is not a valid Compositor project, or its metadata is damaged."
-        case .version(let version): "This project uses format version \(version). This app supports versions 1–\(ProjectManifest.current) and 27."
-        case .missingImage: "An image inside the project is missing or damaged. The current document has not been replaced."
-        case .tooLarge: "This project exceeds the supported canvas, layer, file-size, or \(DocumentLimits.documentBudgetMegapixels)-megapixel document limit."
-        case .encode: "An image could not be saved. The previous project has not been replaced."
+        case .invalid: L("This is not a valid Compositor project, or its metadata is damaged.")
+        case .version(let version): L("This project uses format version %d. This app supports versions 1–%d and 27.", version, ProjectManifest.current)
+        case .missingImage: L("An image inside the project is missing or damaged. The current document has not been replaced.")
+        case .tooLarge: L("This project exceeds the supported canvas, layer, file-size, or %d-megapixel document limit.", DocumentLimits.documentBudgetMegapixels)
+        case .encode: L("An image could not be saved. The previous project has not been replaced.")
         }
     }
 }

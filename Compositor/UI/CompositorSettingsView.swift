@@ -26,7 +26,7 @@ struct CompositorSettingsView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: tab.symbol).font(.system(size: 20)).frame(height: 24)
-                            Text(tab.rawValue)
+                            Text(L(tab.rawValue))
                         }
                         .frame(width: 78, height: 52)
                         .foregroundStyle(page == tab ? .primary : .secondary)
@@ -35,7 +35,7 @@ struct CompositorSettingsView: View {
                         .contentShape(.rect(cornerRadius: 8))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
+                    .accessibilityLabel(L(tab.rawValue))
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
@@ -81,7 +81,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
 private struct GeneralSettings: View {
     @AppStorage(CompositorAppearance.defaultsKey) private var appearance = CompositorAppearance.dark
     @AppStorage(MCPAccess.defaultsKey) private var access = MCPAccess.undecided
-    private let mcpDescription = "Lets AI apps view and edit your open projects."
+    private let mcpDescription = L("Lets AI apps view and edit your open projects.")
 
     var body: some View {
         ScrollView {
@@ -94,7 +94,7 @@ private struct GeneralSettings: View {
                         CompositorSegmentedPicker("Appearance", selection: Binding(get: { appearance }, set: { option in
                             appearance = option
                             option.apply()
-                        }), options: CompositorAppearance.allCases) { Text($0.rawValue) }
+                        }), options: CompositorAppearance.allCases) { Text(L($0.rawValue)) }
                         .fixedSize()
                     }
                 }
@@ -154,7 +154,7 @@ private struct UpdateSettings: View {
                 SettingsCard {
                     Text("Software Update").font(.headline)
                     detail("Installed version", value: installedVersion)
-                    detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? "Never")
+                    detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? L("Never"))
                     Divider()
                     Toggle("Check for updates automatically", isOn: Binding(get: { checksAutomatically }, set: {
                         checksAutomatically = $0
@@ -191,7 +191,7 @@ private struct UpdateSettings: View {
 
     private func detail(_ label: String, value: String) -> some View {
         HStack(spacing: 8) {
-            Text(label).foregroundStyle(.secondary)
+            Text(L(label)).foregroundStyle(.secondary)
             Text(value)
         }
     }
@@ -217,23 +217,23 @@ private struct MCPClientRow: View {
     private var note: String {
         if !allowed {
             switch client {
-            case .chatGPT: return "Adds Compositor to ChatGPT."
-            case .claude: return "Adds Compositor to Claude as an extension."
-            case .claudeCode: return "Paste into Terminal."
+            case .chatGPT: return L("Adds Compositor to ChatGPT.")
+            case .claude: return L("Adds Compositor to Claude as an extension.")
+            case .claudeCode: return L("Paste into Terminal.")
             }
         }
         switch client {
         case .chatGPT:
-            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return "ChatGPT isn't on this Mac." }
-            if !connect.chatGPTConnected { return "Adds Compositor to ChatGPT." }
-            return connect.chatGPTNeedsRestart ? "Connected. Restart ChatGPT to start using it." : "Connected. Ask ChatGPT in a new chat."
+            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return L("ChatGPT isn't on this Mac.") }
+            if !connect.chatGPTConnected { return L("Adds Compositor to ChatGPT.") }
+            return connect.chatGPTNeedsRestart ? L("Connected. Restart ChatGPT to start using it.") : L("Connected. Ask ChatGPT in a new chat.")
         case .claude:
-            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return "Claude isn't on this Mac." }
-            if connect.claudeConnected { return "Connected. Ask Claude in a new chat." }
-            if connect.claudeInstalled { return "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins." }
-            return connect.claudeWaiting ? "Click Install in Claude to finish." : "Adds Compositor to Claude as an extension."
+            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return L("Claude isn't on this Mac.") }
+            if connect.claudeConnected { return L("Connected. Ask Claude in a new chat.") }
+            if connect.claudeInstalled { return L("Disconnected. To remove it from Claude too, use Claude's Settings › Plugins.") }
+            return connect.claudeWaiting ? L("Click Install in Claude to finish.") : L("Adds Compositor to Claude as an extension.")
         case .claudeCode:
-            return "Paste into Terminal."
+            return L("Paste into Terminal.")
         }
     }
 
@@ -262,11 +262,11 @@ private struct MCPClientRow: View {
                 if connect.claudeConnected {
                     Button("Disconnect") { connect.disconnectClaude() }
                 } else {
-                    Button(connect.claudeWaiting ? "Open Again" : "Connect") { connect.connectClaude() }
+                    Button(connect.claudeWaiting ? L("Open Again") : L("Connect")) { connect.connectClaude() }
                         .disabled(MCPConnect.installed([MCPConnect.claudeBundleID]) == nil)
                 }
             case .claudeCode:
-                Button(copied ? "Copied" : "Copy Setup") {
+                Button(copied ? L("Copied") : L("Copy Setup")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(claudeCodeSetup, forType: .string)
                     copied = true

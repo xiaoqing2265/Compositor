@@ -70,8 +70,8 @@ struct TypeControls: View {
                                     .contentShape(RoundedRectangle(cornerRadius: 4))
                             }
                             .buttonStyle(.plain)
-                            .help("Align " + alignment.rawValue.lowercased())
-                            .accessibilityLabel("Align " + alignment.rawValue.lowercased())
+                            .help(L("Align " + alignment.rawValue.lowercased()))
+                            .accessibilityLabel(L("Align " + alignment.rawValue.lowercased()))
                             .accessibilityAddTraits(selected ? .isSelected : [])
                         }
                     }

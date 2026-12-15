@@ -67,8 +67,8 @@ struct GIFTimeline: View {
                     .frame(width: 20, height: 18)
             }
             .disabled(!canPlay || requestedFrame != nil)
-            .help(isPlaying ? "Pause" : "Play")
-            .accessibilityLabel(isPlaying ? "Pause" : "Play")
+            .help(isPlaying ? L("Pause") : L("Play"))
+            .accessibilityLabel(isPlaying ? L("Pause") : L("Play"))
 
             Menu { delayMenu } label: {
                 Text(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
@@ -89,7 +89,7 @@ struct GIFTimeline: View {
 
             Text(String(format: "%02d / %02d", frameNumber, frames.count))
                 .monospacedDigit()
-                .accessibilityLabel("Frame \(frameNumber) of \(frames.count)")
+                .accessibilityLabel(L("Frame %d of %d", frameNumber, frames.count))
         }
         .padding(.horizontal, 10)
         .frame(height: LayersFooter.height)
@@ -137,7 +137,7 @@ struct GIFTimeline: View {
             Button("Delete Frame") { Task { await onDeleteFrame(frame.index) } }.disabled(!canEditFrames || frames.count < 2)
         }
         .id(frame.index)
-        .accessibilityLabel("Frame \(number)")
+        .accessibilityLabel(L("Frame %d", number))
     }
 
     /// Every frame for the same time, from a fast 20 ms up to a second, or each for the GIF's own.
