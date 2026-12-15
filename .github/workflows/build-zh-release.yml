@@ -1,0 +1,94 @@
+name: Build Simplified Chinese Release
+
+on:
+  push:
+    tags:
+      - 'v*-zh*'
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Publish as a GitHub Release (uses current version if not on a tag)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Compositor (zh-Hans, arm64)
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app /Applications/Xcode.app 2>/dev/null | sort -V | tail -1)
+          echo "Using Xcode: $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Validate zh-Hans String Catalogs
+        run: python3 scripts/zh-hans/check-l10n.py
+
+      - name: Resolve Swift packages
+        run: >
+          xcodebuild -resolvePackageDependencies
+          -project Compositor.xcodeproj
+          -scheme Compositor
+          -onlyUsePackageVersionsFromResolvedFile
+
+      - name: Build & package zh-Hans Release
+        run: |
+          chmod +x scripts/zh-hans/build-zh.sh
+          scripts/zh-hans/build-zh.sh --zip --derived-data "$RUNNER_TEMP/DerivedData"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Compositor-zh-Hans-arm64
+          path: |
+            dist/Compositor-*-zh-Hans-arm64.zip
+            dist/Compositor-*-zh-Hans-arm64.zip.sha256
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ZIP=$(ls dist/Compositor-*-zh-Hans-arm64.zip | head -1)
+          SHA=$(ls dist/Compositor-*-zh-Hans-arm64.zip.sha256 | head -1)
+          VERSION=$(basename "$ZIP" | sed -E 's/^Compositor-(.+)-zh-Hans-arm64\.zip$/\1/')
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            TAG="v${VERSION}-zh.$(date +%Y%m%d)"
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          ## Compositor ${VERSION} 简体中文汉化版（非官方 Fork）
+
+          基于 [robbietilton/compositor](https://github.com/robbietilton/compositor) 构建的简体中文（\`zh-Hans\`）本地化版本（Apple Silicon / macOS 26+）。
+
+          ### 安装说明
+          1. 下载下方 \`$(basename "$ZIP")\` 并解压，将 \`Compositor.app\` 拖入「应用程序」文件夹。
+          2. 由于本安装包使用本地 ad-hoc 签名（未经 Apple 公证），首次打开若提示“已损坏”或“无法验证开发者”，请在终端运行：
+             \`\`\`sh
+             xattr -cr /Applications/Compositor.app
+             \`\`\`
+          3. 本分支已默认关闭指向官方英文版的自动检查更新，避免被覆盖回英文原版。
+
+          ### 校验和（SHA-256）
+          \`\`\`
+          $(cat "$SHA")
+          \`\`\`
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" "$SHA" --clobber
+          else
+            gh release create "$TAG" "$ZIP" "$SHA" \
+              --title "Compositor ${VERSION} 简体中文版 (${TAG})" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
