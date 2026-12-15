@@ -1,3 +1,5 @@
+> **简体中文汉化版（非官方 Fork）**：本分支基于 [robbietilton/compositor](https://github.com/robbietilton/compositor) 提供完整简体中文（`zh-Hans`）界面。安装、同步与构建说明请查看 **[README.zh-Hans.md](README.zh-Hans.md)**。
+
 # Compositor
 
 Adobe Photoshop costs too much and tools like GIMP don’t feel familiar enough for me to stay in flow. That’s why I built Compositor.
