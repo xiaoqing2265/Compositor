@@ -158,7 +158,9 @@ private struct FilterSettingsPage: View {
                         .disabled(settings.hidden.isEmpty)
                 }
                 let shortcut = ShortcutSettings.shared.menu("f", modifiers: [.command])
-                Text("Hidden filters are still available in Search Commands\(shortcut.isNone ? "" : " (\(shortcut.label))").")
+                Text(shortcut.isNone
+                     ? L("Hidden filters are still available in Search Commands.")
+                     : L("Hidden filters are still available in Search Commands (%@).", shortcut.label))
                     .font(.callout).foregroundStyle(.secondary)
                 HStack(alignment: .top, spacing: 14) {
                     column("Filter & Adjustment Layer", filters: FilterMenuSettings.layerFilters)
@@ -170,7 +172,7 @@ private struct FilterSettingsPage: View {
         }
     }
 
-    private func column(_ title: String, filters: [FilterKind]) -> some View {
+    private func column(_ title: LocalizedStringKey, filters: [FilterKind]) -> some View {
         SettingsCard(spacing: 0, insets: EdgeInsets(top: 15, leading: 8, bottom: 10, trailing: 8)) {
             Text(title).font(SettingsText.title).padding(.horizontal, 7)
                 .accessibilityAddTraits(.isHeader)
@@ -196,7 +198,7 @@ private struct FilterVisibilityRow: View {
                     .font(.system(size: 12))
                     .frame(width: 16, height: 16)
                     .foregroundStyle(hovering ? .primary : .secondary)
-                Text(name).font(SettingsText.name)
+                Text(L(name)).font(SettingsText.name)
                     .foregroundStyle(.primary)
             }
             .opacity(isVisible ? 1 : 0.35)
@@ -208,7 +210,7 @@ private struct FilterVisibilityRow: View {
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
         .accessibilityRepresentation {
-            Toggle("Show \(name) in menus", isOn: $isVisible)
+            Toggle(L("Show %@ in menus", L(name)), isOn: $isVisible)
         }
     }
 }

@@ -10,7 +10,7 @@
 
 ## 汉化特性
 
-- **标准 Apple String Catalog 双语架构**：保留默认英文（`en`），新增完整简体中文（`zh-Hans`）词库（[Localizable.xcstrings](Compositor/Localizable.xcstrings) 与 [InfoPlist.xcstrings](Compositor/InfoPlist.xcstrings)，1,556 条全覆盖）。
+- **标准 Apple String Catalog 双语架构**：保留默认英文（`en`），新增完整简体中文（`zh-Hans`）词库（[Localizable.xcstrings](Compositor/Localizable.xcstrings) 与 [InfoPlist.xcstrings](Compositor/InfoPlist.xcstrings)，1,590 条全覆盖）。
 - **Adobe Photoshop 中文专业术语规范**：完整覆盖菜单栏、工具栏与状态栏提示、图层面板与右键菜单、24 种混合模式、全套滤镜与调整图层、Camera Raw 滤镜全套面板、导出/画布/图像大小/裁切/网格设置、命令面板（`⌘F`）、快捷键设置（支持中英文混合搜索）、PSD 转换说明及弹窗提示。
 - **零格式破坏**：所有 `.comp` 项目序列化键值、PSD 读写、快捷键存储 ID 及 MCP 协议均与原版保持完全兼容。
 - **默认关闭官方自动更新**：防止 Sparkle 自动更新覆盖为英文原版。

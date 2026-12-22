@@ -111,20 +111,28 @@ enum CommandPaletteMenu {
         // Hidden filters have no menu item to dispatch to. Keep both ways of running them in search.
         let hidden = filters.hidden
         guard !hidden.isEmpty else { return result }
-        if !skipping.contains("Filter") {
+        let filterMenu = L("Filter")
+        if !skipping.contains("Filter"), !skipping.contains(filterMenu) {
             for kind in FilterMenuSettings.layerFilters + FilterMenuSettings.otherFilters where hidden.contains(kind) {
-                let title = "Filter › \(kind.rawValue)…"
-                guard seen[title] == nil, !skipping.contains(kind.rawValue + "…") else { continue }
+                let localizedKind = L(kind.rawValue)
+                let title = L("Filter › %@…", localizedKind)
+                let leaf = L("%@…", localizedKind)
+                guard seen[title] == nil, !skipping.contains(kind.rawValue + "…"), !skipping.contains(leaf) else { continue }
                 result.append(CommandPaletteEntry(id: title, shortcut: nil, isEnabled: session.canBeginFilter(kind)) {
                     [weak session] in session?.beginFilter(kind)
                 })
             }
         }
-        if !skipping.contains("Layer"), !skipping.contains("New Adjustment Layer") {
+        let layerMenu = L("Layer")
+        let adjustmentMenu = L("New Adjustment Layer")
+        if !skipping.contains("Layer"), !skipping.contains(layerMenu),
+           !skipping.contains("New Adjustment Layer"), !skipping.contains(adjustmentMenu) {
             for kind in AdjustmentKind.filters {
                 guard let filter = kind.filterKind, hidden.contains(filter) else { continue }
-                let title = "Layer › New Adjustment Layer › \(kind.rawValue)…"
-                guard seen[title] == nil, !skipping.contains(kind.rawValue + "…") else { continue }
+                let localizedKind = L(kind.rawValue)
+                let title = L("Layer › New Adjustment Layer › %@…", localizedKind)
+                let leaf = L("%@…", localizedKind)
+                guard seen[title] == nil, !skipping.contains(kind.rawValue + "…"), !skipping.contains(leaf) else { continue }
                 result.append(CommandPaletteEntry(id: title, shortcut: nil, isEnabled: session.canEditLayers) {
                     [weak session] in session?.addAdjustment(kind)
                 })

@@ -953,6 +953,17 @@
         }
       }
     },
+    "Add flecks and fine scratches where the ink has worn away": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在油墨磨损处添加斑点与细微划痕"
+          }
+        }
+      }
+    },
     "Add layer effect": {
       "extractionState": "manual",
       "localizations": {
@@ -3707,6 +3718,17 @@
         }
       }
     },
+    "Clear Exclusions": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除排除区域"
+          }
+        }
+      }
+    },
     "Clear Guides": {
       "extractionState": "manual",
       "localizations": {
@@ -4876,6 +4898,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "色彩范围…"
+          }
+        }
+      }
+    },
+    "Color Separation": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分色偏移"
           }
         }
       }
@@ -7124,6 +7157,17 @@
         }
       }
     },
+    "Distress": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "做旧"
+          }
+        }
+      }
+    },
     "Distribute": {
       "extractionState": "manual",
       "localizations": {
@@ -7328,6 +7372,17 @@
         }
       }
     },
+    "Dot Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网点大小"
+          }
+        }
+      }
+    },
     "Dots": {
       "extractionState": "manual",
       "localizations": {
@@ -7447,6 +7502,17 @@
         }
       }
     },
+    "Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将各个角点拖移至矩形边缘 · 在内部拖移以移动 · Enter 应用 · Escape 取消"
+          }
+        }
+      }
+    },
     "Drag inside the wheel. Angle sets hue, distance sets saturation.": {
       "extractionState": "manual",
       "localizations": {
@@ -7498,6 +7564,17 @@
         }
       }
     },
+    "Drag over anything the fill should avoid copying.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在填充时应避开复制的区域上拖移框选。"
+          }
+        }
+      }
+    },
     "Drag over blemishes to heal · [ ] size · Shift-[ ] hardness · Escape cancel · Space to pan": {
       "extractionState": "manual",
       "localizations": {
@@ -7511,6 +7588,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "在瑕疵处拖移以修复 · [ ] 调整大小 · Shift-[ ] 调整硬度 · Escape 取消 · 按住 Space 平移"
+          }
+        }
+      }
+    },
+    "Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖移方块以重塑形状，或拖移圆点以弯曲边缘；按住 Option 点击方块可固定或释放该点。"
           }
         }
       }
@@ -8569,6 +8657,17 @@
         }
       }
     },
+    "Exclude Areas…": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除区域…"
+          }
+        }
+      }
+    },
     "Exclusion": {
       "extractionState": "manual",
       "localizations": {
@@ -9232,6 +9331,28 @@
         }
       }
     },
+    "Filter & Adjustment Layer": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滤镜与调整图层"
+          }
+        }
+      }
+    },
+    "Filter Only": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅滤镜"
+          }
+        }
+      }
+    },
     "Filter the layer list": {
       "extractionState": "manual",
       "localizations": {
@@ -9351,6 +9472,28 @@
         }
       }
     },
+    "Filter › %@…": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滤镜 › %@…"
+          }
+        }
+      }
+    },
+    "Filters": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滤镜"
+          }
+        }
+      }
+    },
     "Final dimensions must be 1–%@ pixels per side.": {
       "extractionState": "manual",
       "localizations": {
@@ -9381,6 +9524,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在识别主体…"
+          }
+        }
+      }
+    },
+    "Fine colored grain, strongest in the midtones": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "细腻的彩色颗粒，在中间调中最为明显"
           }
         }
       }
@@ -10877,6 +11031,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "六边形"
+          }
+        }
+      }
+    },
+    "Hidden filters are still available in Search Commands (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隐藏的滤镜仍可在“搜索命令”（%@）中使用。"
+          }
+        }
+      }
+    },
+    "Hidden filters are still available in Search Commands.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隐藏的滤镜仍可在“搜索命令”中使用。"
           }
         }
       }
@@ -12581,6 +12757,17 @@
         }
       }
     },
+    "Ink": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "油墨"
+          }
+        }
+      }
+    },
     "Inner Glow": {
       "extractionState": "manual",
       "localizations": {
@@ -13393,6 +13580,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "图层 › 从选区添加图层蒙版"
+          }
+        }
+      }
+    },
+    "Layer › New Adjustment Layer › %@…": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图层 › 新建调整图层 › %@…"
           }
         }
       }
@@ -15845,6 +16043,17 @@
         }
       }
     },
+    "Movie unavailable. Right-click the timeline to relink and play.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "影片不可用。右键点击时间轴以重新链接并播放。"
+          }
+        }
+      }
+    },
     "Movie unavailable. Right-click the timeline to relink and scrub.": {
       "extractionState": "manual",
       "localizations": {
@@ -16827,6 +17036,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "垂直位移"
+          }
+        }
+      }
+    },
+    "Offset the printing plates to give dots and edges colored fringes": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错开印刷色版，使网点和边缘产生彩色套印偏移"
           }
         }
       }
@@ -17970,6 +18190,28 @@
         }
       }
     },
+    "Perspective Crop": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透视裁剪"
+          }
+        }
+      }
+    },
+    "Perspective Crop can’t resample an animated GIF layer. Crop it with the frame instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透视裁剪无法重新采样动态 GIF 图层，请改用裁剪框进行裁剪。"
+          }
+        }
+      }
+    },
     "Perspective allows stronger keystone. Rectilinear keeps the warp gentler.": {
       "extractionState": "manual",
       "localizations": {
@@ -18051,6 +18293,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "像素大小"
+          }
+        }
+      }
+    },
+    "Pixelate": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "像素化"
           }
         }
       }
@@ -18973,6 +19226,17 @@
         }
       }
     },
+    "Raise the threshold to make only the brightest areas cast a glow": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提高阈值，使仅最亮的区域产生辉光"
+          }
+        }
+      }
+    },
     "Range": {
       "extractionState": "manual",
       "localizations": {
@@ -19789,6 +20053,17 @@
         }
       }
     },
+    "Reset Warp": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置变形"
+          }
+        }
+      }
+    },
     "Reset all": {
       "extractionState": "manual",
       "localizations": {
@@ -19955,6 +20230,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "结果：%d × %d 像素"
+          }
+        }
+      }
+    },
+    "Retro Print": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复古印刷"
           }
         }
       }
@@ -21676,6 +21962,17 @@
         }
       }
     },
+    "Show %@ in menus": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单中显示“%@”"
+          }
+        }
+      }
+    },
     "Show %@ in the preview": {
       "extractionState": "manual",
       "localizations": {
@@ -22390,6 +22687,17 @@
         }
       }
     },
+    "Spacing of the diagonal halftone dots in layer pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜向半调网点的间距（以图层像素为单位）"
+          }
+        }
+      }
+    },
     "Split Channels": {
       "extractionState": "manual",
       "localizations": {
@@ -22522,6 +22830,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "扩展"
+          }
+        }
+      }
+    },
+    "Spread light from bright areas beneath the printed texture": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让印刷纹理下方高亮区域的光线向外扩散"
           }
         }
       }
@@ -22743,6 +23062,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "强度"
+          }
+        }
+      }
+    },
+    "Strength of the halftone, deep shadows and warm paper highlights": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "控制半调网点、深沉阴影与暖色纸张高光的强度"
           }
         }
       }
@@ -24804,6 +25134,17 @@
         }
       }
     },
+    "Undo Last": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销上一个"
+          }
+        }
+      }
+    },
     "Ungroup Layers": {
       "extractionState": "manual",
       "localizations": {
@@ -25497,6 +25838,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "暖度"
+          }
+        }
+      }
+    },
+    "Warp": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "变形"
+          }
+        }
+      }
+    },
+    "Warp Layer": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "变形图层"
+          }
+        }
+      }
+    },
+    "Warp a single image layer with a mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用网格对单个图像图层进行变形"
           }
         }
       }
